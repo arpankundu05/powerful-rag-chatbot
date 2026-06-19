@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "powerful-rag-chatbot"
+version = "1.0.0"
+description = "A local-first retrieval-augmented generation chatbot"
+requires-python = ">=3.10"
+dependencies = [
+  "streamlit>=1.35,<2",
+  "numpy>=1.26,<3",
+  "scikit-learn>=1.4,<2",
+  "requests>=2.31,<3",
+  "python-dotenv>=1.0,<2",
+  "pypdf>=4,<6",
+  "python-docx>=1.1,<2",
+]
+
+[project.optional-dependencies]
+ml = ["sentence-transformers>=3,<6"]
+test = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
